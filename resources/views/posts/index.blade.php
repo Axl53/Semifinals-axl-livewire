@@ -1,39 +1,20 @@
-<div class="container mt-5">
-    <h2>Posts</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">  
 
-    {{-- Button to show/hide form --}}
-    <button onclick="toggleForm()" class="btn btn-primary mb-3">New Post</button>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+    @livewireStyles   
+</head>
+<body>
 
-    {{-- Hidden form --}}
-    <div id="postForm" style="display:none; border: 1px solid #ccc; padding: 20px; border-radius: 10px;">
-        <h3>Create Post</h3>
-        @livewire('posts.create')
-    </div>
+    <h1>Posts Page</h1>
 
-    {{-- Table --}}
-    <hr>
+   
     @livewire('posts.table')
-</div>
 
-{{-- Simple script to show/hide the form --}}
-<script>
-    function toggleForm() {
-        const form = document.getElementById('postForm');
-        form.style.display = (form.style.display === 'none' || form.style.display === '') ? 'block' : 'none';
-    }
-</script>
-
-{{-- Add a bit of styling --}}
-<style>
-    .btn {
-        background-color: #3490dc;
-        color: white;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-    .btn:hover {
-        background-color: #2779bd;
-    }
-</style>
+    @livewireScripts   
+</body>
+</html>

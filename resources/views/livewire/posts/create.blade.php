@@ -1,27 +1,30 @@
-<div>
-  
-
-    @if (session()->has('message'))
-        <div class="bg-green-200 text-green-800 p-2 mb-3">
-            {{ session('message') }}
+<div class="container my-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Create Post</h4>
         </div>
-    @endif
+        <div class="card-body">
+            <form wire:submit.prevent="save">
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-bold">Title:</label>
+                    <input type="text" id="title" class="form-control" wire:model="title" placeholder="Enter post title">
+                    @error('title')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
 
-    <form wire:submit.prevent="save">
-        <div class="mb-3">
-            <label>Title:</label>
-            <input type="text" wire:model="title" class="border p-1 w-full">
-            @error('title') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                <div class="mb-3">
+                    <label for="content" class="form-label fw-bold">Content:</label>
+                    <textarea id="content" class="form-control" rows="4" wire:model="content" placeholder="Enter post content"></textarea>
+                    @error('content')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-success px-4">Save</button>
+                </div>
+            </form>
         </div>
-
-        <div class="mb-3">
-            <label>Content:</label>
-            <textarea wire:model="content" class="border p-1 w-full"></textarea>
-            @error('content') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-        </div>
-
-        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Save</button>
-                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Submit</button>
-
-    </form>
+    </div>
 </div>

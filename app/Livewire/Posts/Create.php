@@ -7,13 +7,19 @@ use App\Models\Post;
 
 class Create extends Component
 {
-    public $title, $content, $author = 'Admin';
+    public $title = '';
+    public $content = '';
 
     protected $rules = [
         'title' => 'required|min:3',
         'content' => 'required|min:5',
-        
     ];
+
+    public function updated($propertyName)
+    {
+        $this->validateOnly($propertyName);
+    }
+
     public function save()
     {
         $this->validate();
@@ -21,21 +27,14 @@ class Create extends Component
         Post::create([
             'title' => $this->title,
             'content' => $this->content,
-            'author' => $this->author,
+            'author' => 'Admin',
         ]);
 
-            $this->reset(['title', 'content']);
-            $this->emit('postAdded');
-            session()->flash('message', 'Post created successfully!');
-
-        // Reset form fields
-        $this->title = '';
-        $this->content = '';
-        $this->author = 'Admin';
-
-        // Emit event to notify other components
-        $this->emit('postAdded');
+        $this->dispatch('postAdded');
+        $this->reset(['title', 'content']);
+        session()->flash('message', '✅ Post created successfully!');
     }
+
     public function render()
     {
         return view('livewire.posts.create');

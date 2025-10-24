@@ -4,18 +4,38 @@ namespace App\Livewire\Posts;
 
 use Livewire\Component;
 use App\Models\Post;
+
 class Table extends Component
 {
+    public $title, $content;
+    public $showForm = false;
     public $posts;
-    
-    protected $listeners = ['postAdded' => 'refreshPosts'];
+
     public function mount()
     {
-        $this->posts = Post::latest()->get();
+        $this->posts = Post::orderBy('created_at', 'asc')->get();
     }
+
+    public function createPost()
+    {
+        $this->validate([
+            'title' => 'required|min:3',
+            'content' => 'required|min:5',
+        ]);
+
+        Post::create([
+            'title' => $this->title,
+            'content' => $this->content,
+            'author' => fake()->name(),
+        ]);
+
+        // refresh and reset
+        $this->reset(['title', 'content', 'showForm']);
+        $this->posts = Post::orderBy('created_at', 'asc')->get();
+    }
+
     public function render()
     {
-        $this->posts = Post::latest()->get();
         return view('livewire.posts.table');
     }
 }
