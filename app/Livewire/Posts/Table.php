@@ -13,6 +13,11 @@ class Table extends Component
 
     public function mount()
     {
+        $this->loadPosts();
+    }
+
+    public function loadPosts()
+    {
         $this->posts = Post::orderBy('created_at', 'asc')->get();
     }
 
@@ -31,7 +36,20 @@ class Table extends Component
 
         // refresh and reset
         $this->reset(['title', 'content', 'showForm']);
-        $this->posts = Post::orderBy('created_at', 'asc')->get();
+        $this->loadPosts();
+    }
+
+    public function deletePost($id)
+    {
+        $post = Post::find($id);
+
+        if ($post) {
+            $post->delete();
+            session()->flash('message', 'Post deleted successfully.');
+            $this->loadPosts();
+        } else {
+            session()->flash('error', 'Post not found.');
+        }
     }
 
     public function render()
